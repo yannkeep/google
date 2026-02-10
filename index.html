@@ -1005,37 +1005,27 @@ function loadInBuilder(query) {
 
 function insertOp(insert, special) {
   const inp = $('#queryInput');
-  const pos = inp.selectionStart;
-  const val = inp.value;
+  const v = inp.value;
+  // Add space before if needed
+  const sp = (v.length > 0 && !v.endsWith(' ')) ? ' ' : '';
 
   if (special === 'quotes') {
-    const sel = val.substring(inp.selectionStart, inp.selectionEnd);
-    if (sel) {
-      inp.value = val.substring(0, inp.selectionStart) + '"' + sel + '"' + val.substring(inp.selectionEnd);
-    } else {
-      inp.value = val.substring(0, pos) + '""' + val.substring(pos);
-      inp.focus();
-      inp.setSelectionRange(pos + 1, pos + 1);
-      refreshPreview();
-      return;
-    }
+    inp.value = v + sp + '""';
+    inp.focus();
+    const end = inp.value.length - 1;
+    inp.setSelectionRange(end, end);
   } else if (special === 'parens') {
-    const sel = val.substring(inp.selectionStart, inp.selectionEnd);
-    if (sel) {
-      inp.value = val.substring(0, inp.selectionStart) + '(' + sel + ')' + val.substring(inp.selectionEnd);
-    } else {
-      inp.value = val.substring(0, pos) + '()' + val.substring(pos);
-      inp.focus();
-      inp.setSelectionRange(pos + 1, pos + 1);
-      refreshPreview();
-      return;
-    }
+    inp.value = v + sp + '()';
+    inp.focus();
+    const end = inp.value.length - 1;
+    inp.setSelectionRange(end, end);
   } else if (special === 'range') {
-    inp.value = val.substring(0, pos) + '2020..2026' + val.substring(pos);
+    inp.value = v + sp + '2020..2026';
+    inp.focus();
   } else {
-    inp.value = val.substring(0, pos) + insert + val.substring(pos);
+    inp.value = v + sp + insert;
+    inp.focus();
   }
-  inp.focus();
   refreshPreview();
 }
 
